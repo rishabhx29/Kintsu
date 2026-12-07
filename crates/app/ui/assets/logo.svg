@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="kintsu-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#226c61" />
+      <stop offset="100%" stop-color="#144941" />
+    </linearGradient>
+    <linearGradient id="kintsu-seam" x1="28" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e5f380" />
+      <stop offset="100%" stop-color="#cde258" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M20 4 H54 A6 6 0 0 1 60 10 V44 A16 16 0 0 1 44 60 H10 A6 6 0 0 1 4 54 V20 A16 16 0 0 1 20 4 Z"
+    fill="url(#kintsu-bg)"
+  />
+  <!-- Vertical stem of K -->
+  <rect x="17" y="16" width="7.5" height="32" rx="3.75" fill="#f5f9f0" />
+  <!-- Kintsugi lime-gold K arms -->
+  <path
+    d="M44.5 16.5 L26.5 32 L45.5 47.5"
+    stroke="url(#kintsu-seam)"
+    stroke-width="7.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -30,15 +30,22 @@ pub fn search(images: &[IndexedImage], query: &str) -> Vec<SearchHit> {
             let haystack = format!("{} {}", image.name, image.text).to_ascii_lowercase();
             terms.iter().all(|term| haystack.contains(term))
         })
-        .map(|image| SearchHit {
-            path: image.path.clone(),
-            name: image.name.clone(),
-            snippet: image
+        .map(|image| {
+            let snippet = image
                 .text
                 .lines()
-                .next()
+                .find(|line| {
+                    let lower = line.to_ascii_lowercase();
+                    terms.iter().any(|term| lower.contains(term))
+                })
+                .or_else(|| image.text.lines().next())
                 .unwrap_or("No visible text")
-                .to_string(),
+                .to_string();
+            SearchHit {
+                path: image.path.clone(),
+                name: image.name.clone(),
+                snippet,
+            }
         })
         .collect()
 }
@@ -47,6 +54,9 @@ pub fn search(images: &[IndexedImage], query: &str) -> Vec<SearchHit> {
 pub fn index_folder(folder: &Path) -> Result<(Vec<IndexedImage>, IndexReport)> {
     let folder =
         dunce::canonicalize(folder).with_context(|| format!("opening {}", folder.display()))?;
+    if !folder.is_dir() {
+        anyhow::bail!("{} is not a folder", folder.display());
+    }
     let mut images = Vec::new();
     let mut report = IndexReport {
         folder: folder.display().to_string(),
@@ -111,7 +121,10 @@ mod tests {
             name: "receipt.png".into(),
             text: "Order 1054\nCoffee beans".into(),
         }];
-        assert_eq!(search(&images, "coffee 1054").len(), 1);
+        let hits = search(&images, "coffee 1054");
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].snippet, "Order 1054");
+        assert_eq!(search(&images, "beans")[0].snippet, "Coffee beans");
         assert!(search(&images, "coffee missing").is_empty());
     }
 

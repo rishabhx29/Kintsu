@@ -1,3 +1,5 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use std::path::PathBuf;
 use std::sync::Mutex;
 
@@ -10,27 +12,21 @@ struct Library {
 }
 
 #[tauri::command]
-fn read_screenshot(path: String) -> Result<kintsu_core::Recognition, String> {
-    kintsu_core::recognize(&PathBuf::from(path)).map_err(|error| format!("{error:#}"))
-}
-
-#[tauri::command]
-fn choose_screenshot(app: tauri::AppHandle) -> Result<Option<String>, String> {
-    let dialog = app.dialog().file();
-    Ok(dialog
-        .blocking_pick_file()
-        .and_then(|file| file.into_path().ok())
-        .map(|path| path.display().to_string()))
-}
-
-#[tauri::command]
-fn choose_folder(app: tauri::AppHandle) -> Result<Option<String>, String> {
-    Ok(app
-        .dialog()
-        .file()
-        .blocking_pick_folder()
-        .and_then(|folder| folder.into_path().ok())
-        .map(|path| path.display().to_string()))
+async fn choose_folder(
+    app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
+) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.dialog()
+            .file()
+            .set_parent(&window)
+            .set_title("Choose a screenshot folder")
+            .blocking_pick_folder()
+            .and_then(|folder| folder.into_path().ok())
+            .map(|path| path.display().to_string())
+    })
+    .await
+    .map_err(|error| format!("the folder picker could not finish: {error}"))
 }
 
 #[tauri::command]
@@ -69,11 +65,19 @@ fn reveal_image(path: String) -> Result<(), String> {
     if !path.is_file() {
         return Err(format!("{} is no longer available", path.display()));
     }
-    std::process::Command::new("explorer")
-        .arg(format!("/select,{}", path.display()))
-        .spawn()
-        .map(|_| ())
-        .map_err(|error| format!("opening {}: {error}", path.display()))
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        std::process::Command::new("explorer")
+            .raw_arg(format!("/select,\"{}\"", path.display()))
+            .spawn()
+            .map(|_| ())
+            .map_err(|error| format!("opening {}: {error}", path.display()))
+    }
+    #[cfg(not(windows))]
+    {
+        Err("Revealing files in Explorer is only supported on Windows.".into())
+    }
 }
 
 fn main() {
@@ -81,8 +85,6 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .manage(Library::default())
         .invoke_handler(tauri::generate_handler![
-            read_screenshot,
-            choose_screenshot,
             choose_folder,
             index_folder,
             search,

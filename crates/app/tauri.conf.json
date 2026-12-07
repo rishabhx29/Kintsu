@@ -5,7 +5,7 @@
   "identifier": "io.github.rishabhx29.kintsu",
   "build": { "frontendDist": "./ui" },
   "app": {
-    "windows": [{ "label": "main", "title": "Kintsu — Screenshot Reader", "width": 1040, "height": 720, "minWidth": 720, "minHeight": 560 }],
+    "windows": [{ "label": "main", "title": "Kintsu — Find words in images", "width": 1040, "height": 720, "minWidth": 720, "minHeight": 560 }],
     "security": { "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: blob: data:; style-src 'self'; script-src 'self'" }
   },
   "bundle": { "active": true, "targets": ["nsis"] }

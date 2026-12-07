@@ -114,4 +114,14 @@ mod tests {
         assert_eq!(search(&images, "coffee 1054").len(), 1);
         assert!(search(&images, "coffee missing").is_empty());
     }
+
+    #[cfg(windows)]
+    #[test]
+    fn indexes_a_real_screenshot_and_finds_its_visible_text() {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+        let (images, report) = super::index_folder(&folder).expect("the OCR fixture is indexed");
+        assert_eq!(report.scanned, 1);
+        assert_eq!(report.indexed, 1, "the visible text must be retained");
+        assert_eq!(search(&images, "invoice").len(), 1);
+    }
 }

@@ -2,4 +2,5 @@
 /src-tauri/target
 /src-tauri/gen
 /crates/app/gen
+/dist
 .DS_Store

@@ -13,6 +13,9 @@ mod tests {
 
     #[test]
     fn trims_and_discards_blank_rows() {
-        assert_eq!(visible_lines([" first ".into(), " ".into(), "second".into()]), ["first", "second"]);
+        assert_eq!(
+            visible_lines([" first ".into(), " ".into(), "second".into()]),
+            ["first", "second"]
+        );
     }
 }

@@ -8,5 +8,5 @@ mod text;
 #[cfg(windows)]
 mod windows;
 
-pub use model::Recognition;
 pub use engine::recognize;
+pub use model::Recognition;

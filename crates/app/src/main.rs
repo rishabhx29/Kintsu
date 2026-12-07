@@ -63,6 +63,19 @@ fn search(
     Ok(kintsu_core::search(&images, &query))
 }
 
+#[tauri::command]
+fn reveal_image(path: String) -> Result<(), String> {
+    let path = PathBuf::from(path);
+    if !path.is_file() {
+        return Err(format!("{} is no longer available", path.display()));
+    }
+    std::process::Command::new("explorer")
+        .arg(format!("/select,{}", path.display()))
+        .spawn()
+        .map(|_| ())
+        .map_err(|error| format!("opening {}: {error}", path.display()))
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -72,7 +85,8 @@ fn main() {
             choose_screenshot,
             choose_folder,
             index_folder,
-            search
+            search,
+            reveal_image
         ])
         .run(tauri::generate_context!())
         .expect("Kintsu could not start");

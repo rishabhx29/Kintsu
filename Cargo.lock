@@ -1707,6 +1707,7 @@ dependencies = [
  "anyhow",
  "dunce",
  "serde",
+ "walkdir",
  "windows",
 ]
 

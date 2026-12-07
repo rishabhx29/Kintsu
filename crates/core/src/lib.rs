@@ -2,6 +2,7 @@
 
 mod engine;
 mod error;
+mod index;
 mod model;
 mod runtime;
 mod text;
@@ -9,4 +10,5 @@ mod text;
 mod windows;
 
 pub use engine::recognize;
-pub use model::Recognition;
+pub use index::{index_folder, search};
+pub use model::{IndexReport, IndexedImage, Recognition, SearchHit};

@@ -25,17 +25,17 @@ impl WindowsOcr {
 
     pub fn recognize(&self, path: &Path) -> Result<Recognition> {
         let path = dunce::canonicalize(path).with_context(|| format!("opening {}", path.display()))?;
-        let file = block_on(windows::Storage::StorageFile::GetFileFromPathAsync(&to_hstring(&path)))
+        let file = block_on(windows::Storage::StorageFile::GetFileFromPathAsync(&to_hstring(&path))?)
             .with_context(|| format!("opening {}", path.display()))?;
         let stream = block_on(file.OpenAsync(FileAccessMode::Read))
             .with_context(|| format!("reading {}", path.display()))?;
-        let decoder = block_on(BitmapDecoder::CreateAsync(&stream))
+        let decoder = block_on(BitmapDecoder::CreateAsync(&stream)?)
             .with_context(|| format!("decoding {}", path.display()))?;
         let bitmap = block_on(decoder.GetSoftwareBitmapConvertedAsync(BitmapPixelFormat::Bgra8, BitmapAlphaMode::Ignore))
             .with_context(|| format!("decoding {}", path.display()))?;
 
         let _guard = self.recognizing.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        let result = block_on(self.engine.RecognizeAsync(&bitmap))
+        let result = block_on(self.engine.RecognizeAsync(&bitmap)?)
             .with_context(|| format!("reading text in {}", path.display()))?;
         let lines = result.Lines().context("reading recognised text")?;
         let count = lines.Size().context("counting recognised lines")?;

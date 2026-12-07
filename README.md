@@ -1,9 +1,10 @@
 # Kintsu
 
-Kintsu is a small, private desktop tool for pulling text from screenshots.
+Kintsu is a small, private desktop tool for finding screenshots and images by
+the text visible inside them.
 
-Drop in an image, let Windows read the visible text locally, then copy the
-result. No files leave the device and no account is needed.
+Choose a folder, let Windows OCR its supported images locally, then search for
+the words you remember. No files leave the device and no account is needed.
 
 ## Development
 

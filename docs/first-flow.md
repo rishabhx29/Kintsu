@@ -1,7 +1,8 @@
 # First flow
 
-1. Select or drop a screenshot.
-2. Kintsu invokes Windows OCR with the user's installed languages.
-3. Review the retained line order and copy the extracted text.
+1. Select a folder containing screenshots or images.
+2. Kintsu invokes Windows OCR with the user's installed languages for each supported image.
+3. Search the local index by words visible in those images.
 
-Errors name the Windows setup action needed to enable OCR.
+The first flow indexes in memory for the active Kintsu session. Errors name the
+Windows setup action needed to enable OCR.

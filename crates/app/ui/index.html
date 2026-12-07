@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kintsu — Screenshot Reader</title>
+    <title>Kintsu — Find words in images</title>
     <link rel="stylesheet" href="./styles/reset.css" />
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/layout.css" />
@@ -19,25 +19,25 @@
       </header>
       <section class="workbench" aria-labelledby="page-title">
         <div class="intro">
-          <p class="kicker">Screenshot reader</p>
-          <h1 id="page-title">Turn pixels into words.</h1>
-          <p>Drop in a screenshot. Kintsu reads the text visible inside it, locally.</p>
+          <p class="kicker">Local image search</p>
+          <h1 id="page-title">Find the words inside your screenshots.</h1>
+          <p>Choose a folder once. Kintsu reads its images locally, then finds the screenshot that contains what you remember.</p>
         </div>
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a screenshot or drop one here">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an image folder">
           <div class="drop-icon" aria-hidden="true">↥</div>
-          <p class="drop-title">Drop a screenshot here</p>
-          <p class="drop-note">PNG, JPG, WEBP, BMP, GIF or TIFF</p>
-          <button id="choose-button" class="choose-button" type="button">Choose image</button>
+          <p class="drop-title">Choose a screenshot folder</p>
+          <p class="drop-note">Kintsu scans PNG, JPG, WEBP, BMP, GIF and TIFF images inside it</p>
+          <button id="choose-button" class="choose-button" type="button">Choose folder</button>
         </div>
-        <section id="result" class="result" hidden aria-live="polite">
-          <div class="result-head"><div><p class="kicker">Recognized text</p><h2 id="file-name">Screenshot</h2></div><button id="copy-button" class="copy-button" type="button">Copy text</button></div>
-          <p id="result-meta" class="result-meta"></p>
-          <pre id="result-text" class="result-text"></pre>
-          <button id="read-another" class="again-button" type="button">Read another screenshot</button>
+        <section id="search-panel" class="result" hidden aria-live="polite">
+          <div class="result-head"><div><p class="kicker">Folder indexed</p><h2 id="folder-name">Ready to search</h2></div><button id="choose-another" class="copy-button" type="button">Choose another</button></div>
+          <p id="index-meta" class="result-meta"></p>
+          <form id="search-form" class="search-form"><label class="sr-only" for="search-input">Search visible text</label><input id="search-input" autocomplete="off" placeholder="Search words from a screenshot…" /><button class="choose-button" type="submit">Find images</button></form>
+          <div id="search-results" class="search-results"></div>
         </section>
         <p id="status" class="status" role="status"></p>
       </section>
-      <footer>Private by design · OCR uses your Windows language settings</footer>
+      <footer>Private by design · OCR and search stay on this device</footer>
     </main>
     <script type="module" src="./js/app.js"></script>
   </body>

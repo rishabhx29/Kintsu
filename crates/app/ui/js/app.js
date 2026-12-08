@@ -61,6 +61,59 @@ function setFilter(filter) {
   filterWords.setAttribute('aria-selected', String(filter === 'words'));
 }
 
+function createMarkLayer(marks) {
+  const layer = document.createElement('span');
+  layer.className = 'marks';
+  layer.setAttribute('aria-hidden', 'true');
+  for (const mark of marks || []) {
+    const left = Math.max(0, Math.min(1, Number(mark.x0)));
+    const top = Math.max(0, Math.min(1, Number(mark.y0)));
+    const right = Math.max(left, Math.min(1, Number(mark.x1)));
+    const bottom = Math.max(top, Math.min(1, Number(mark.y1)));
+    if (![left, top, right, bottom].every(Number.isFinite)) continue;
+    const box = document.createElement('span');
+    box.className = 'mark-box';
+    box.style.left = `${left * 100}%`;
+    box.style.top = `${top * 100}%`;
+    box.style.width = `${Math.max(0.5, (right - left) * 100)}%`;
+    box.style.height = `${Math.max(0.5, (bottom - top) * 100)}%`;
+    layer.append(box);
+  }
+  return layer;
+}
+
+function renderHighlightedText(container, text, query) {
+  container.replaceChildren();
+  if (!text) {
+    container.textContent = 'No readable text found in this image.';
+    return;
+  }
+  const terms = query
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!terms.length) {
+    container.textContent = text;
+    return;
+  }
+  const regex = new RegExp(`(${terms.join('|')})`, 'gi');
+  let last = 0;
+  for (const match of text.matchAll(regex)) {
+    const idx = match.index ?? 0;
+    if (idx > last) {
+      container.append(document.createTextNode(text.slice(last, idx)));
+    }
+    const mark = document.createElement('mark');
+    mark.textContent = match[0];
+    container.append(mark);
+    last = idx + match[0].length;
+  }
+  if (last < text.length) {
+    container.append(document.createTextNode(text.slice(last)));
+  }
+}
+
 function createTile(item, index, width, height) {
   const tile = document.createElement('div');
   tile.className = 'tile';
@@ -109,7 +162,11 @@ function createTile(item, index, width, height) {
   });
 
   overlay.append(caption, reveal);
-  tile.append(img, overlay);
+  tile.append(img);
+  if (item.marks?.length) {
+    tile.append(createMarkLayer(item.marks));
+  }
+  tile.append(overlay);
 
   const open = () => openLightbox(index);
   tile.addEventListener('click', open);
@@ -155,7 +212,7 @@ function layoutGallery() {
   for (let i = 0; i < visibleItems.length; i++) {
     const item = visibleItems[i];
     const rawRatio = item.width && item.height ? item.width / item.height : 1.5;
-    const ratio = Math.min(3.8, Math.max(0.45, rawRatio));
+    const ratio = Math.min(4.5, Math.max(0.35, rawRatio));
     row.push({ item, index: i, ratio });
     ratioSum += ratio;
 
@@ -200,13 +257,18 @@ function openLightbox(index) {
   if (!item) return;
   lightboxIndex = index;
 
+  const picture = $('#lb-picture');
+  picture.querySelector('.marks')?.remove();
   $('#lb-img').src = toAssetUrl(item.path);
   $('#lb-img').alt = item.name;
+  if (item.marks?.length) {
+    picture.append(createMarkLayer(item.marks));
+  }
   $('#lb-title').textContent = item.name;
   $('#lb-dims').textContent =
     item.width && item.height ? `${item.width} × ${item.height} px` : 'Dimensions unavailable';
   $('#lb-path').textContent = item.path;
-  $('#lb-text').textContent = item.text || 'No readable text found in this image.';
+  renderHighlightedText($('#lb-text'), item.text, searchInput.value);
   $('#lb-copy').disabled = !item.text;
   $('#lb-copy').textContent = 'Copy text';
   lightbox.hidden = false;

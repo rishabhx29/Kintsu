@@ -106,10 +106,74 @@ fn reveal_image(path: String) -> Result<(), String> {
     }
 }
 
+#[cfg(windows)]
+fn apply_window_icons(window: &tauri::WebviewWindow) {
+    use windows::core::PCWSTR;
+    use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+    use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+    use windows::Win32::UI::WindowsAndMessaging::{
+        GetSystemMetrics, LoadImageW, SendMessageW, ICON_BIG, ICON_SMALL, IMAGE_ICON,
+        LR_DEFAULTCOLOR, SM_CXICON, SM_CXSMICON, SM_CYICON, SM_CYSMICON, WM_SETICON,
+    };
+
+    const APP_ICON_ID: usize = 32512;
+    let Ok(raw_hwnd) = window.hwnd() else {
+        return;
+    };
+    let hwnd = HWND(raw_hwnd.0);
+    unsafe {
+        let Ok(module) = GetModuleHandleW(None) else {
+            return;
+        };
+        let resource = PCWSTR(APP_ICON_ID as *const u16);
+        let big_w = GetSystemMetrics(SM_CXICON).max(32);
+        let big_h = GetSystemMetrics(SM_CYICON).max(32);
+        if let Ok(icon_big) = LoadImageW(
+            Some(module.into()),
+            resource,
+            IMAGE_ICON,
+            big_w,
+            big_h,
+            LR_DEFAULTCOLOR,
+        ) {
+            SendMessageW(
+                hwnd,
+                WM_SETICON,
+                Some(WPARAM(ICON_BIG as usize)),
+                Some(LPARAM(icon_big.0 as isize)),
+            );
+        }
+        let small_w = GetSystemMetrics(SM_CXSMICON).max(16);
+        let small_h = GetSystemMetrics(SM_CYSMICON).max(16);
+        if let Ok(icon_small) = LoadImageW(
+            Some(module.into()),
+            resource,
+            IMAGE_ICON,
+            small_w,
+            small_h,
+            LR_DEFAULTCOLOR,
+        ) {
+            SendMessageW(
+                hwnd,
+                WM_SETICON,
+                Some(WPARAM(ICON_SMALL as usize)),
+                Some(LPARAM(icon_small.0 as isize)),
+            );
+        }
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Library::default())
+        .setup(|app| {
+            #[cfg(windows)]
+            if let Some(window) = app.get_webview_window("main") {
+                apply_window_icons(&window);
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             choose_folder,
             index_folder,

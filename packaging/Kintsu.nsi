@@ -198,6 +198,15 @@ Section "${APP_NAME} Desktop App" SEC_CORE
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "EstimatedSize" $0
 SectionEnd
 
+Function .onInstSuccess
+  System::Call 'shell32::SHChangeNotify(i 0x00002000, i 0x0005, t "$INSTDIR\${APP_EXE}", p 0)'
+  System::Call 'shell32::SHChangeNotify(i 0x00002000, i 0x0005, t "$DESKTOP\${APP_NAME}.lnk", p 0)'
+  System::Call 'shell32::SHChangeNotify(i 0x00002000, i 0x0005, t "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk", p 0)'
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
+  IfFileExists "$SYSDIR\ie4uinit.exe" 0 +2
+    ExecWait '"$SYSDIR\ie4uinit.exe" -show'
+FunctionEnd
+
 Section "Start Menu Shortcut" SEC_STARTMENU
   CreateDirectory "$SMPROGRAMS\${APP_NAME}"
   CreateShortCut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
@@ -232,4 +241,6 @@ Section "Uninstall"
 
   DeleteRegKey HKCU "Software\${APP_NAME}"
   DeleteRegKey HKCU "${UNINSTALL_KEY}"
+
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 SectionEnd

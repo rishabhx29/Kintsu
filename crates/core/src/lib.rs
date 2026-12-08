@@ -10,5 +10,5 @@ mod text;
 mod windows;
 
 pub use engine::recognize;
-pub use index::{index_folder, search};
+pub use index::{index_folder, list_images, search};
 pub use model::{IndexReport, IndexedImage, Recognition, SearchHit};

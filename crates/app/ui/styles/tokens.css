@@ -1,1 +1,16 @@
-:root { --paper:#f1f5ef; --canvas:#dce8df; --ink:#182c2a; --muted:#56706b; --pine:#1f6258; --pine-dark:#154b43; --lime:#d6e76d; --line:#a9c2b8; --card:#fbfdf9; --focus:#d65e34; --serif:Georgia, 'Times New Roman', serif; --sans:'Segoe UI Variable', 'Segoe UI', sans-serif; }
+:root {
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --surface-2: #1c1c20;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --ink: #f3f3f5;
+  --muted: #8b8b93;
+  --pill-active-bg: #f3f3f5;
+  --pill-active-ink: #0b0b0c;
+  --pine: #1f6258;
+  --lime: #d6e76d;
+  --danger: #ff7b6b;
+  --sans: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+}

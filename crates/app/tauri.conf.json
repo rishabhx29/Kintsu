@@ -12,15 +12,19 @@
       {
         "label": "main",
         "title": "Kintsu — Find words in images",
-        "width": 1040,
-        "height": 720,
-        "minWidth": 720,
+        "width": 1180,
+        "height": 780,
+        "minWidth": 760,
         "minHeight": 560,
         "center": true
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost blob: data:; style-src 'self'; script-src 'self'"
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      },
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; style-src 'self'; script-src 'self'"
     }
   },
   "bundle": {

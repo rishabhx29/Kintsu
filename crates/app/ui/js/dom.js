@@ -1,12 +1,21 @@
 export const $ = (selector) => document.querySelector(selector);
-export const workbench = $('#workbench');
-export const dropzone = $('#dropzone');
-export const searchPanel = $('#search-panel');
+export const appShell = $('.app-shell');
 export const chooseButton = $('#choose-button');
-export const chooseAnother = $('#choose-another');
-export const status = $('#status');
+export const chooseLabel = $('#choose-label');
+export const emptyState = $('#empty-state');
+export const emptyChoose = $('#empty-choose');
+export const galleryWrap = $('#gallery-wrap');
+export const gallery = $('#gallery');
+export const noResults = $('#no-results');
+export const searchInput = $('#search-input');
+export const clearSearch = $('#clear-search');
+export const statsEl = $('#stats');
+export const statusEl = $('#status');
+export const filterAll = $('#filter-all');
+export const filterWords = $('#filter-words');
+export const lightbox = $('#lightbox');
 
 export function setStatus(message = '', kind = '') {
-  status.textContent = message;
-  status.dataset.kind = kind;
+  statusEl.textContent = message;
+  statusEl.dataset.kind = kind;
 }

@@ -1,35 +1,22 @@
-@media (max-width: 600px) {
-  .masthead {
-    padding: 18px 20px;
+@media (max-width: 780px) {
+  .topbar {
+    flex-wrap: wrap;
   }
-  .privacy-note {
-    font-size: 12px;
+  .lightbox-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 240px;
   }
-  .workbench {
-    width: calc(100% - 40px);
-    margin: 24px auto;
-  }
-  .intro h1 {
-    font-size: 38px;
-  }
-  .result {
-    padding: 18px;
-  }
-  .result-head {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .copy-button {
-    align-self: flex-start;
+  .lightbox-meta {
+    border-left: 0;
+    border-top: 1px solid var(--border);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dropzone {
+  .pill,
+  .folder-btn,
+  .tile,
+  .tile-overlay {
     transition: none;
-  }
-  .dropzone:hover,
-  .dropzone.dragging {
-    transform: none;
   }
 }

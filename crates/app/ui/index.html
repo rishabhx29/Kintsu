@@ -13,50 +13,82 @@
     <link rel="stylesheet" href="./styles/responsive.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="masthead">
-        <div class="brand">
-          <img class="brand-mark" src="./assets/logo.svg" alt="" width="30" height="30" />
-          <span>Kintsu</span>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img class="brand-mark" src="./assets/logo.svg" alt="Kintsu" width="24" height="24" />
+          <div class="filter-pills" role="tablist" aria-label="Image filter">
+            <button id="filter-all" class="pill active" type="button" role="tab" aria-selected="true" data-filter="all">all</button>
+            <button id="filter-words" class="pill" type="button" role="tab" aria-selected="false" data-filter="words">words</button>
+          </div>
         </div>
-        <p class="privacy-note"><span aria-hidden="true">●</span> Reads on this device</p>
-      </header>
-      <section id="workbench" class="workbench" aria-labelledby="page-title">
-        <div class="intro">
-          <p class="kicker">Local image search</p>
-          <h1 id="page-title">Find the words inside your screenshots.</h1>
-          <p>Choose a folder once. Kintsu reads its images locally, then finds the screenshot that contains what you remember.</p>
-        </div>
-        <div id="dropzone" class="dropzone">
-          <div class="drop-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="topbar-right">
+          <span id="stats" class="stats">no folder selected</span>
+          <button id="choose-button" class="folder-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
             </svg>
-          </div>
-          <p class="drop-title">Choose a screenshot folder</p>
-          <p class="drop-note">Drop a folder here or browse — scans PNG, JPG, WEBP, BMP, GIF and TIFF images</p>
-          <button id="choose-button" class="choose-button" type="button">Choose folder</button>
+            <span id="choose-label">choose folder</span>
+          </button>
         </div>
-        <section id="search-panel" class="result" hidden aria-live="polite">
-          <div class="result-head">
-            <div>
-              <p class="kicker">Folder indexed</p>
-              <h2 id="folder-name">Ready to search</h2>
-            </div>
-            <button id="choose-another" class="copy-button" type="button">Choose another</button>
-          </div>
-          <p id="index-meta" class="result-meta"></p>
-          <form id="search-form" class="search-form">
-            <label class="sr-only" for="search-input">Search visible text</label>
-            <input id="search-input" autocomplete="off" placeholder="Search words from a screenshot…" />
-            <button class="choose-button" type="submit">Find images</button>
-          </form>
-          <div id="search-results" class="search-results"></div>
+      </header>
+
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <label class="sr-only" for="search-input">Search words inside images</label>
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="words in a picture, the invoice total"
+          disabled
+        />
+        <span id="status" class="status" role="status"></span>
+        <button id="clear-search" class="clear-btn" type="button" hidden aria-label="Clear search">×</button>
+      </div>
+
+      <main id="gallery-wrap" class="gallery-wrap">
+        <section id="empty-state" class="empty-state">
+          <img class="empty-logo" src="./assets/logo.svg" alt="" width="48" height="48" />
+          <h1>Find words inside your screenshots.</h1>
+          <p>Choose a folder or drop one here. Kintsu reads your images locally with Windows OCR and shows every matching screenshot right here.</p>
+          <button id="empty-choose" class="primary-btn" type="button">Choose folder</button>
+          <p class="empty-note">PNG, JPG, WEBP, BMP, GIF and TIFF · 100% on-device</p>
         </section>
-        <p id="status" class="status" role="status"></p>
-      </section>
-      <footer>Private by design · OCR and search stay on this device</footer>
-    </main>
+
+        <div id="gallery" class="gallery" hidden></div>
+        <p id="no-results" class="no-results" hidden>No images match those words.</p>
+      </main>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lightbox-backdrop" id="lb-backdrop"></div>
+      <div class="lightbox-panel">
+        <div class="lightbox-media">
+          <img id="lb-img" alt="" />
+        </div>
+        <aside class="lightbox-meta">
+          <div class="lb-head">
+            <h2 id="lb-title"></h2>
+            <button id="lb-close" class="icon-btn" type="button" aria-label="Close preview">×</button>
+          </div>
+          <p id="lb-dims" class="lb-dims"></p>
+          <p id="lb-path" class="lb-path"></p>
+          <div class="lb-actions">
+            <button id="lb-reveal" class="action-btn primary" type="button">Show file</button>
+            <button id="lb-copy" class="action-btn" type="button">Copy text</button>
+          </div>
+          <div class="lb-text-wrap">
+            <p class="lb-label">Recognized text</p>
+            <pre id="lb-text" class="lb-text"></pre>
+          </div>
+        </aside>
+      </div>
+    </div>
+
     <script type="module" src="./js/app.js"></script>
   </body>
 </html>

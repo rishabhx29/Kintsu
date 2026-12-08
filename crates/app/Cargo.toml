@@ -16,5 +16,5 @@ tauri-build = "2"
 [dependencies]
 kintsu-core = { path = "../core" }
 serde = { version = "1", features = ["derive"] }
-tauri = "2"
+tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-dialog = "2"

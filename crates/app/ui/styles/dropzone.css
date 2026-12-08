@@ -1,74 +1,68 @@
-.dropzone {
-  display: grid;
-  place-items: center;
-  min-height: 215px;
-  padding: 26px 28px;
-  border: 2px dashed var(--line);
-  border-radius: 32px 8px 32px 8px;
-  background: color-mix(in srgb, var(--card), transparent 22%);
-  text-align: center;
-  transition: border-color 0.18s, background 0.18s, transform 0.18s;
-  cursor: pointer;
+.gallery-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
 }
 
-.dropzone[hidden] {
+.empty-state {
+  margin: auto;
+  max-width: 480px;
+  padding: 40px 28px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: var(--surface);
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.empty-state[hidden] {
   display: none;
 }
 
-.dropzone:hover,
-.dropzone.dragging {
-  border-color: var(--pine);
-  background: var(--card);
-  transform: translateY(-2px);
+.app-shell.dragging .empty-state,
+.app-shell.dragging .gallery-wrap {
+  outline: 2px dashed var(--lime);
+  outline-offset: -4px;
 }
 
-.drop-icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 12px;
-  border-radius: 50%;
-  background: var(--lime);
-  color: var(--pine-dark);
+.empty-logo {
+  display: block;
+  margin: 0 auto 16px;
 }
 
-.drop-icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.drop-title {
-  font-family: var(--serif);
-  font-size: 24px;
+.empty-state h1 {
   margin: 0;
-}
-
-.drop-note {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 7px 0 18px;
-}
-
-.choose-button,
-.copy-button {
-  border: 0;
-  cursor: pointer;
-}
-
-.choose-button {
-  padding: 11px 18px;
-  border-radius: 9px;
-  background: var(--pine);
-  color: white;
+  font-size: 24px;
   font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
-.choose-button:hover:not(:disabled) {
-  background: var(--pine-dark);
+.empty-state p {
+  margin: 10px auto 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.primary-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  background: var(--lime);
+  color: #0b0b0c;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.primary-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.empty-note {
+  margin: 16px 0 0 !important;
+  font-size: 12px !important;
+  color: #66666f !important;
 }

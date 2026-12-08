@@ -1,95 +1,187 @@
+html,
 body {
-  background: var(--canvas);
+  height: 100%;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
+  color-scheme: dark;
 }
 
 .app-shell {
   min-height: 100vh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  background: radial-gradient(circle at 75% 22%, #f9ffe5 0 7%, transparent 35%), var(--canvas);
-}
-
-.masthead {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px clamp(24px, 5vw, 72px);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
+  flex-direction: column;
+  padding: 12px 18px 20px;
   gap: 10px;
-  color: inherit;
-  font-weight: 720;
-  font-size: 19px;
-  letter-spacing: -0.03em;
-  user-select: none;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 36px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .brand-mark {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   flex: none;
 }
 
-.privacy-note {
-  margin: 0;
+.filter-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.pill {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.2;
+  background: transparent;
   color: var(--muted);
-  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
 }
 
-.privacy-note span {
-  color: var(--pine);
+.pill:hover {
+  color: var(--ink);
 }
 
-.workbench {
-  width: min(820px, calc(100% - 48px));
-  margin: clamp(16px, 4vh, 42px) auto;
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
 }
 
-.intro {
-  max-width: 600px;
+.stats {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 11px;
-  font-weight: 750;
-  color: var(--pine);
-  margin: 0 0 10px;
+.folder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
 }
 
-.intro h1 {
-  font: clamp(36px, 5vw, 54px) / 1.02 var(--serif);
-  letter-spacing: -0.05em;
-  margin: 0;
+.folder-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
 }
 
-.intro > p:last-child {
-  margin: 14px 0 24px;
+.folder-btn svg {
+  width: 14px;
+  height: 14px;
+  color: var(--lime);
+}
+
+.folder-btn:disabled,
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  flex: none;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 500 20px / 1.3 var(--sans);
+  letter-spacing: -0.015em;
+}
+
+.search-bar input::placeholder {
+  color: #55555d;
+}
+
+.search-bar input:disabled {
+  cursor: not-allowed;
+}
+
+.search-bar input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.status {
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status[data-kind='working'] {
+  color: var(--lime);
+}
+
+.status[data-kind='error'] {
+  color: var(--danger);
+}
+
+.clear-btn {
+  border: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-2);
   color: var(--muted);
   font-size: 16px;
-  line-height: 1.5;
-  max-width: 52ch;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.workbench[data-indexed="true"] .intro h1 {
-  font-size: clamp(28px, 3.6vw, 38px);
+.clear-btn:hover {
+  color: var(--ink);
 }
 
-.workbench[data-indexed="true"] .intro > p:last-child {
-  margin: 8px 0 18px;
-  font-size: 15px;
-}
-
-footer {
-  padding: 16px clamp(24px, 5vw, 72px);
-  color: var(--muted);
-  font-size: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--line), transparent 35%);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }

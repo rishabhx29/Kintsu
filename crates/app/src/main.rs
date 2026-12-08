@@ -3,12 +3,19 @@
 use std::path::PathBuf;
 use std::sync::Mutex;
 
-use tauri::State;
+use serde::Serialize;
+use tauri::{Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 #[derive(Default)]
 struct Library {
     images: Mutex<Vec<kintsu_core::IndexedImage>>,
+}
+
+#[derive(Serialize)]
+struct IndexResult {
+    report: kintsu_core::IndexReport,
+    items: Vec<kintsu_core::SearchHit>,
 }
 
 #[tauri::command]
@@ -31,20 +38,39 @@ async fn choose_folder(
 
 #[tauri::command]
 async fn index_folder(
+    app: tauri::AppHandle,
     library: State<'_, Library>,
     path: String,
-) -> Result<kintsu_core::IndexReport, String> {
+) -> Result<IndexResult, String> {
     let (images, report) = tauri::async_runtime::spawn_blocking(move || {
         kintsu_core::index_folder(&PathBuf::from(path))
     })
     .await
     .map_err(|error| format!("the indexing task did not finish: {error}"))?
     .map_err(|error| format!("{error:#}"))?;
+
+    app.asset_protocol_scope()
+        .allow_directory(&report.folder, true)
+        .map_err(|error| format!("allowing image previews: {error}"))?;
+
+    let items = kintsu_core::list_images(&images, false);
     *library
         .images
         .lock()
         .map_err(|_| "Kintsu's index lock was interrupted")? = images;
-    Ok(report)
+    Ok(IndexResult { report, items })
+}
+
+#[tauri::command]
+fn list_images(
+    library: State<'_, Library>,
+    only_with_text: bool,
+) -> Result<Vec<kintsu_core::SearchHit>, String> {
+    let images = library
+        .images
+        .lock()
+        .map_err(|_| "Kintsu's index lock was interrupted")?;
+    Ok(kintsu_core::list_images(&images, only_with_text))
 }
 
 #[tauri::command]
@@ -87,6 +113,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             choose_folder,
             index_folder,
+            list_images,
             search,
             reveal_image
         ])

@@ -37,12 +37,24 @@ impl WindowsOcr {
             .with_context(|| format!("reading {}", path.display()))?;
         let decoder = block_on(BitmapDecoder::CreateAsync(&stream)?)
             .with_context(|| format!("decoding {}", path.display()))?;
+        let width = decoder.OrientedPixelWidth().unwrap_or(0);
+        let height = decoder.OrientedPixelHeight().unwrap_or(0);
         let bitmap =
             block_on(decoder.GetSoftwareBitmapConvertedAsync(
                 BitmapPixelFormat::Bgra8,
                 BitmapAlphaMode::Ignore,
             )?)
             .with_context(|| format!("decoding {}", path.display()))?;
+        let width = if width > 0 {
+            width
+        } else {
+            bitmap.PixelWidth().unwrap_or(0).max(0) as u32
+        };
+        let height = if height > 0 {
+            height
+        } else {
+            bitmap.PixelHeight().unwrap_or(0).max(0) as u32
+        };
 
         let _guard = self
             .recognizing
@@ -56,7 +68,12 @@ impl WindowsOcr {
         for index in 0..count {
             collected.push(lines.GetAt(index)?.Text()?.to_string());
         }
-        Ok(Recognition::from_lines(visible_lines(collected), "windows"))
+        Ok(Recognition::from_lines_with_size(
+            visible_lines(collected),
+            "windows",
+            width,
+            height,
+        ))
     }
 }
 
